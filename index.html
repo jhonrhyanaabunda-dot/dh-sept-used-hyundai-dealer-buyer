@@ -395,12 +395,6 @@
     font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
     color: var(--blue-deep);
   }
-  .hero-photo.full-bleed .credit {
-    position: absolute;
-    bottom: 24px; right: clamp(20px, 4vw, 56px);
-    color: var(--white);
-    text-shadow: 0 1px 8px rgba(0,0,0,.45);
-  }
 
   /* ---------- Article body grid (sticky TOC + column) ---------- */
   .article-grid {
@@ -480,7 +474,7 @@
   .gutter .chip .sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
 
   /* ---------- Section + typography ---------- */
-  section.s { scroll-margin-top: 32px; padding: 64px 0; border-top: 1px solid var(--rule); }
+  section.s { scroll-margin-top: 32px; padding: 52px 0; border-top: 1px solid var(--rule); }
   section.s:first-of-type { border-top: none; padding-top: 8px; }
   .section-num {
     display: flex; align-items: baseline; gap: 16px;
@@ -540,6 +534,7 @@
     letter-spacing: -0.005em;
     text-wrap: balance;
   }
+  blockquote.pull:last-child { margin-bottom: 0; border-bottom: none; }
   blockquote.pull cite {
     display: block;
     margin-top: 24px;
@@ -610,7 +605,8 @@
   .spec-strip .item:last-child { border-right: none; }
   .spec-strip .num { font-family: var(--display); font-size: 38px; font-weight: 600; line-height: 1.05; color: var(--blue-deep); letter-spacing: -0.015em; font-feature-settings: "lnum"; min-height: calc(38px * 1.05); margin-bottom: 14px; }
   .spec-strip .num small { font-size: 14px; color: var(--ink-soft); font-weight: 400; margin-left: 3px; letter-spacing: 0; }
-  .spec-strip .lbl { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-top: 0; line-height: 1.5; min-height: calc(11px * 1.5 * 2); display: flex; align-items: flex-start; justify-content: center; }
+  .spec-strip .lbl { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-top: 0; line-height: 1.5; min-height: calc(11px * 1.5 * 2);
+    display: block; }
 
   /* Stats variant: short numeric headers, bigger type, centered, modest breakout */
   .spec-strip.stats {
@@ -623,7 +619,8 @@
   .spec-strip.stats .item:last-child { padding-right: 16px; }
   .spec-strip.stats .num { font-size: 44px; line-height: 1; min-height: 48px; margin-bottom: 24px; white-space: nowrap; }
   .spec-strip.stats .num small { font-size: 15px; letter-spacing: 0; margin-left: 4px; }
-  .spec-strip.stats .lbl { min-height: calc(11px * 1.5 * 5); display: flex; align-items: flex-start; justify-content: center; text-align: center; }
+  .spec-strip.stats .lbl { min-height: calc(11px * 1.5 * 5);
+    display: block; text-align: center; }
 
   /* ---------- Safety badge ---------- */
   .safety-banner {
@@ -727,11 +724,12 @@
   }
   .cross-table table {
     width: 100%;
+    table-layout: fixed;
     border-collapse: collapse;
     font-size: 14px;
   }
   .cross-table thead th {
-    text-align: center;
+    text-align: left;
     padding: 18px 16px;
     font-size: 11px;
     letter-spacing: 0.16em;
@@ -742,7 +740,6 @@
     background: var(--paper-2);
     vertical-align: top;
   }
-  .cross-table thead th:first-child { text-align: left; }
   .cross-table thead th .model {
     display: block;
     font-family: var(--display);
@@ -784,9 +781,10 @@
     text-transform: uppercase;
     color: var(--muted);
     font-weight: 600;
-    width: 22%;
+    width: 27%;
     background: var(--paper-2);
   }
+  .cross-table col.compare { width: 36.5%; }
   .cross-table tbody td {
     font-family: var(--display);
     font-size: 15px;
@@ -1274,8 +1272,8 @@
   <div class="wrap">
     <div class="eyebrow"><span class="pip"></span> Used &amp; CPO · Dalton Hyundai National City</div>
     <h1>Used Hyundai Dealer in <em>National City</em> | Dalton</h1>
-    <p class="deck">A used Hyundai dealer should let you inspect the car, read its history, and walk the lot without pressure. Dalton Hyundai National City at 3150 National City Blvd does all three, we carry pre-owned Hyundai cars and SUVs, plus other makes taken in on trade, with the same staff who sell new Hyundai vehicles. Browse used inventory at hyundaidalton.com or call our sales team at <a class="tel" href="tel:+16194523217">(619) 452-3217</a>.</p>
-    <p class="deck">This page is for shoppers who want a used Hyundai near San Diego and want to know how the buying process actually works before they drive over. If you are weighing certified pre-owned against a standard used car, or trying to figure out which model year fits your budget, start here.</p>
+    <p class="deck">A used Hyundai dealer should let you inspect the car, read its history, and walk the lot without pressure. Browse inventory at hyundaidalton.com or call <a class="tel" href="tel:+16194523217">(619) 452-3217</a>.</p>
+    <p class="deck">This page is for shoppers who want to know how the buying process works before they drive over. If you're weighing certified pre-owned against a standard used car, start here.</p>
 
     <div class="hero-meta">
       <div class="item"><div class="lbl">Address</div><div class="val">3150 National City Blvd<small>National City, CA 91950</small></div></div>
@@ -1296,7 +1294,6 @@
            width="2390"
            height="1344" />
     </picture>
-    <span class="credit">DALTON HYUNDAI NATIONAL CITY · USED &amp; CPO</span>
     <figcaption class="visually-hidden">Used and Certified Pre-Owned Hyundai vehicles at Dalton Hyundai National City, a used Hyundai dealer near San Diego, serving Chula Vista, El Cajon, Kearny Mesa, and Imperial Beach.</figcaption>
   </figure>
 </header>
@@ -1329,7 +1326,9 @@
         <div class="section-num"><span>01</span><span>Dealer vs. private seller</span></div>
         <h2 class="section-h">Why buy from a used Hyundai dealer <em>instead of a private seller</em>.</h2>
         <p class="lede">A private seller hands you a key and a title. A used Hyundai dealer hands you a key, a title, a reconditioning record, and a service department that stays open after the sale.</p>
-        <p>That difference matters most when something goes wrong three weeks later. Dalton Hyundai National City is an established Hyundai dealership rated 4.3 stars from <a href="https://www.google.com/search?q=dalton+hyundai+national+city&amp;oq=dalton+hyundai&amp;gs_lcrp=EgZjaHJvbWUqCQgAEEUYOxiABDIJCAAQRRg7GIAEMgYIARBFGDsyBwgCEAAYgAQyBwgDEAAYgAQyBwgEEAAYgAQyBwgFEAAYgAQyBggGEEUYPDIGCAcQRRg80gEIMzQ2MWowajeoAgCwAgA&amp;sourceid=chrome&amp;source=chrome.ob&amp;ie=UTF-8#lrd=0x80d9520d83a0b671:0xe6ab01ea0342063,1,,,," rel="noopener" target="_blank">2,596 Google reviews</a>, a live, public record you can read through before you visit. We were formerly known as Frank Hyundai, so longtime San Diego shoppers may recognize the location at 3150 National City Blvd before they recognize the name.</p>
+        <p>That difference matters most when something goes wrong three weeks later. Dalton Hyundai National City is an established Hyundai dealership rated 4.3 stars from <a href="https://www.google.com/search?q=dalton+hyundai+national+city&amp;oq=dalton+hyundai&amp;gs_lcrp=EgZjaHJvbWUqCQgAEEUYOxiABDIJCAAQRRg7GIAEMgYIARBFGDsyBwgCEAAYgAQyBwgDEAAYgAQyBwgEEAAYgAQyBwgFEAAYgAQyBggGEEUYPDIGCAcQRRg80gEIMzQ2MWowajeoAgCwAgA&amp;sourceid=chrome&amp;source=chrome.ob&amp;ie=UTF-8#lrd=0x80d9520d83a0b671:0xe6ab01ea0342063,1,,,," rel="noopener" target="_blank">2,596 Google reviews</a>, a live, public record you can read before you visit.</p>
+
+        <p>We were formerly Frank Hyundai, so longtime San Diego shoppers may recognize the location at 3150 National City Blvd before they recognize the name.</p>
 
         <p>Buying used from a franchised dealer gives you a few concrete things a Craigslist listing cannot:</p>
 
@@ -1358,6 +1357,7 @@
         <!-- Desktop: comparison table -->
         <div class="cross-table">
           <table>
+            <colgroup><col><col class="compare"><col class="compare"></colgroup>
             <thead>
               <tr>
                 <th><span class="visually-hidden">Specification</span></th>
@@ -1374,24 +1374,24 @@
             </thead>
             <tbody>
               <tr>
-                <th>Age / mileage limits</th>
+                <th>Age / mileage</th>
                 <td data-label="Standard used">Varies widely</td>
-                <td class="featured" data-label="Hyundai CPO">Limited by Hyundai's CPO program rules</td>
+                <td class="featured" data-label="Hyundai CPO">Set by Hyundai CPO rules</td>
               </tr>
               <tr>
-                <th>Multi-point inspection</th>
+                <th>Inspection</th>
                 <td data-label="Standard used">Reconditioning check</td>
-                <td class="featured" data-label="Hyundai CPO">Hyundai-specified CPO inspection</td>
+                <td class="featured" data-label="Hyundai CPO">Hyundai CPO inspection</td>
               </tr>
               <tr>
                 <th>Warranty</th>
-                <td data-label="Standard used">Any remaining factory coverage</td>
-                <td class="featured" data-label="Hyundai CPO">Extended CPO powertrain coverage on top</td>
+                <td data-label="Standard used">Remaining factory cover</td>
+                <td class="featured" data-label="Hyundai CPO">Extended CPO powertrain</td>
               </tr>
               <tr>
                 <th>Vehicle history</th>
                 <td data-label="Standard used">Available on request</td>
-                <td class="featured" data-label="Hyundai CPO">Required, reviewed before certification</td>
+                <td class="featured" data-label="Hyundai CPO">Reviewed at certifying</td>
               </tr>
               <tr>
                 <th>Eligible makes</th>
@@ -1436,7 +1436,7 @@
 
         <p style="margin-top: 28px;">For the exact CPO inspection checklist, age, mileage caps, and warranty terms, check Hyundai's official program details at <a href="https://www.hyundaiusa.com/us/en" rel="noopener" target="_blank">hyundaiusa.com</a>. Those terms come from Hyundai, not from us, so we point you to the source rather than paraphrase numbers that can change.</p>
 
-        <p>A standard used Hyundai still carries any time left on its original factory warranty. New 2026 Hyundai vehicles ship with a 5-year/60,000-mile new-vehicle limited warranty and a 10-year/100,000-mile powertrain limited warranty. A two-year-old used Hyundai may still have years of that coverage left. Ask us to confirm the remaining warranty on any specific VIN.</p>
+        <p>A standard used Hyundai still carries any time left on its original factory warranty. New 2026 Hyundai vehicles ship with a 5-year/60,000-mile new-vehicle and 10-year/100,000-mile powertrain limited warranty, so a two-year-old car may have years of coverage left. Ask us to confirm the remaining warranty on any VIN.</p>
 
         <div class="spec-strip">
           <div class="item"><div class="num">5<small> yr / 60k</small></div><div class="lbl">New-vehicle limited warranty (2026 Hyundai)</div></div>
@@ -1455,7 +1455,7 @@
 
         <p>Last month, a shopper came in convinced she wanted a brand-new Kona but left in a low-mileage used Kona after our team pulled both monthly payment estimates side by side. The used car fit her budget with a shorter term, and she kept the difference.</p>
 
-        <p>Here is the contrarian part. Most buyers assume the newest used car on the lot is the smartest buy. Often the better value is a two- or three-year-old Hyundai that already took its steepest depreciation hit, especially on a model that holds up well over time. You can check long-term ownership cost and resale data on third-party sites like <a href="https://www.kbb.com" rel="noopener" target="_blank">kbb.com</a> and <a href="https://www.edmunds.com" rel="noopener" target="_blank">edmunds.com</a> before you visit.</p>
+        <p>Most buyers assume the newest used car is the smartest buy, but the better value is often a two- or three-year-old Hyundai that already took its steepest depreciation. Check long-term ownership cost and resale data at <a href="https://www.kbb.com" rel="noopener" target="_blank">kbb.com</a> and <a href="https://www.edmunds.com" rel="noopener" target="_blank">edmunds.com</a>.</p>
 
         <blockquote class="pull">
           We inspected the tires on a 2022 Tucson and found two near the wear bars, so it went back to service for replacement before it ever showed a price.
@@ -1493,7 +1493,9 @@
         <h2 class="section-h">Models you will find <em>used at Dalton</em>.</h2>
         <p class="lede">Our used Hyundai inventory tends to skew toward the volume models. Availability changes weekly.</p>
 
-        <p>Common arrivals include the Elantra, Kona, Tucson, Santa Fe, Palisade, Santa Cruz, and the Ioniq 5. If you have a specific new model in mind, we have dedicated pages for each. Compare a <a href="https://www.hyundaidalton.com/searchused.aspx" rel="noopener">used Tucson</a> against a new one, or read our trim breakdowns like SE vs SEL and Limited vs Calligraphy to decide which configuration you actually need before you shop the used row. For electric shoppers, our Ioniq 5 and Ioniq 9 pages cover charging and range so you can match a used EV to your daily drive.</p>
+        <p>Common arrivals include the Elantra, Kona, Tucson, Santa Fe, Palisade, Santa Cruz, and Ioniq 5. Compare a <a href="https://www.hyundaidalton.com/searchused.aspx" rel="noopener">used Tucson</a> against a new one, or read our SE vs SEL and Limited vs Calligraphy breakdowns first.</p>
+
+        <p>For electric shoppers, our Ioniq 5 and Ioniq 9 pages cover charging and range so you can match a used EV to your daily drive.</p>
 
         <div class="trims">
           <article class="trim flagship">
@@ -1545,7 +1547,7 @@
 
         <p>We do not list rates here because they move and depend on your credit, the vehicle, and current Hyundai programs. Ask us for current offers at our <a href="https://www.hyundaidalton.com/finance.aspx" rel="noopener">finance</a> page and we will run real numbers on the car you want.</p>
 
-        <p>Trade-ins are welcome. Bring your title, registration, and both keys. Our team will appraise your current car and apply its value to the used Hyundai you are buying. Get a starting estimate from <a href="https://www.kbb.com" rel="noopener" target="_blank">kbb.com</a> before you arrive so you walk in informed.</p>
+        <p>Trade-ins are welcome; bring your title, registration, and both keys. We'll appraise your current car and apply its value to the used Hyundai you're buying. Get a starting estimate from <a href="https://www.kbb.com" rel="noopener" target="_blank">kbb.com</a> so you walk in informed.</p>
 
         <p>Every visit includes our complimentary In-Drive Alignment Check and Tire Check, and used buyers get the same Dalton VIP Advantage Program access as new-car buyers.</p>
 
@@ -1560,7 +1562,9 @@
         <h2 class="section-h">Where we are, and <em>who we serve</em>.</h2>
         <p class="lede">Dalton Hyundai National City sits at <strong>3150 National City Blvd, National City, CA 91950</strong>. We serve San Diego, Chula Vista, El Cajon, Kearny Mesa, and Imperial Beach.</p>
 
-        <p>Sales hours are Monday through Friday 9:00 AM to 8:00 PM, Saturday 8:00 AM to 8:00 PM, and Sunday 10:00 AM to 6:00 PM. The service department runs Monday through Friday 7:00 AM to 6:00 PM and Saturday 8:00 AM to 5:00 PM, closed Sunday. Reach sales at <a class="tel" href="tel:+16194523217">(619) 452-3217</a>, service at <a class="tel" href="tel:+16193145768">(619) 314-5768</a>, and parts at <a class="tel" href="tel:+16196040487">(619) 604-0487</a>. More about the dealership is at <a href="https://www.hyundaidalton.com/" rel="noopener">hyundaidalton.com</a>.</p>
+        <p>Sales runs Monday through Friday 9:00 AM to 8:00 PM, Saturday 8:00 AM to 8:00 PM, and Sunday 10:00 AM to 6:00 PM. Service runs Monday through Friday 7:00 AM to 6:00 PM and Saturday 8:00 AM to 5:00 PM, closed Sunday.</p>
+
+        <p>Reach sales at <a class="tel" href="tel:+16194523217">(619) 452-3217</a>, service at <a class="tel" href="tel:+16193145768">(619) 314-5768</a>, and parts at <a class="tel" href="tel:+16196040487">(619) 604-0487</a>.</p>
 
         <div class="spec-strip stats">
           <div class="item"><div class="num">4.3<small> ★</small></div><div class="lbl">Google rating across <a href="https://www.google.com/search?q=dalton+hyundai+national+city&amp;oq=dalton+hyundai&amp;gs_lcrp=EgZjaHJvbWUqCQgAEEUYOxiABDIJCAAQRRg7GIAEMgYIARBFGDsyBwgCEAAYgAQyBwgDEAAYgAQyBwgEEAAYgAQyBwgFEAAYgAQyBggGEEUYPDIGCAcQRRg80gEIMzQ2MWowajeoAgCwAgA&amp;sourceid=chrome&amp;source=chrome.ob&amp;ie=UTF-8#lrd=0x80d9520d83a0b671:0xe6ab01ea0342063,1,,,," rel="noopener" target="_blank" style="color:inherit;">2,596 reviews</a></div></div>
@@ -1612,7 +1616,7 @@
   <div class="wrap">
     <div class="eyebrow">Dalton Hyundai National City</div>
     <h2>A used-car dealer you can <em>check out before you trust it</em>.</h2>
-    <p class="band-deck">Formerly Frank Hyundai, Dalton Hyundai National City has long served drivers throughout San Diego, Chula Vista, El Cajon, Kearny Mesa, and Imperial Beach, led by General Manager Cedric Butler, with sales managed by Sergio Martell and Mark Moore.</p>
+    <p class="band-deck">Formerly Frank Hyundai, Dalton Hyundai National City serves drivers across San Diego, Chula Vista, El Cajon, and Imperial Beach. General Manager Cedric Butler leads the store, with sales managed by Sergio Martell and Mark Moore.</p>
 
     <div class="trust-grid">
       <div class="item">
@@ -1767,7 +1771,13 @@
           <div style="font-size:12px; color:var(--muted); margin-top:10px; letter-spacing:0.04em;">Dalton Hyundai National City · 3150 National City Blvd, National City, CA 91950</div>
         </div>
 
-        <p style="font-size:15px; color:var(--ink-soft); max-width:660px;">Hyundai Certified Pre-Owned inspection, age, mileage, and warranty terms come from Hyundai and should be verified at hyundaiusa.com. EPA fuel-economy figures vary by model year and should be verified at fueleconomy.gov. Open recall campaigns should be confirmed by VIN at nhtsa.gov/recalls. Used inventory rotates often, for current stock on a specific vehicle, call Sales at <a class="tel" href="tel:+16194523217"><strong>(619) 452-3217</strong></a>.</p>
+        <ul class="bullets" style="font-size:15px; color:var(--ink-soft); max-width:660px;">
+          <li><strong>Certified Pre-Owned.</strong> Inspection, age, mileage, and warranty terms come from Hyundai; verify at hyundaiusa.com.</li>
+          <li><strong>Fuel economy.</strong> EPA figures vary by model year; verify at fueleconomy.gov.</li>
+          <li><strong>Recalls.</strong> Confirm open campaigns by VIN at nhtsa.gov/recalls.</li>
+        </ul>
+
+        <p style="font-size:15px; color:var(--ink-soft); max-width:660px;">Used inventory rotates often. For current stock on a specific vehicle, call Sales at <a class="tel" href="tel:+16194523217"><strong>(619) 452-3217</strong></a>.</p>
 
         <p style="font-size:15px; color:var(--ink-soft); max-width:660px;"><em>If a question about used or Certified Pre-Owned Hyundai vehicles at Dalton Hyundai National City is not answered here, call <a class="tel" href="tel:+16194523217">(619) 452-3217</a> and ask for a sales advisor, or browse inventory at <a href="https://www.hyundaidalton.com/" rel="noopener">hyundaidalton.com</a>.</em></p>
 
